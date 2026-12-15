@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSS-анимация и связи веб-страниц</title>
+<style>
+:root{
+ --rose:#ffd6e1;--pink:#f7a9bd;--red:#d95d72;--deep:#9f4056;
+ --cream:#fff8f4;--green:#cfe8d0;--green-dark:#658c70;
+ --text:#63434d;--muted:#987984;--line:#f2dce1;
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--text);font-family:"Trebuchet MS",Arial,sans-serif;background:
+ radial-gradient(ellipse at 8% 10%,#ffe4eb 0,transparent 32%),
+ radial-gradient(ellipse at 92% 18%,#e5f3e5 0,transparent 28%),
+ linear-gradient(145deg,#fff8f4,#fff0f3 55%,#f5fbf2);min-height:100vh}
+header{text-align:center;padding:28px 16px 14px}
+.eyebrow{letter-spacing:5px;color:var(--red);font-size:12px;font-weight:bold}
+h1{font-size:clamp(27px,6vw,43px);line-height:1.12;margin:12px auto 8px;max-width:800px;color:var(--deep)}
+header p{color:var(--muted);margin:0}
+.wrap{max-width:980px;margin:auto;padding:10px 16px 45px}
+nav{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:16px 0 22px}
+nav button,.btn{border:0;border-radius:15px;padding:12px 17px;background:#fff;color:var(--deep);font-weight:bold;cursor:pointer;box-shadow:0 5px 18px #9d53601a;transition:.2s}
+nav button:hover,.btn:hover{transform:translateY(-2px)}
+nav button.active{background:var(--rose);outline:2px solid #f4b9c8}
+.panel{background:#ffffffdf;border:1px solid white;border-radius:25px;padding:clamp(18px,4vw,30px);box-shadow:0 12px 35px #a75b6a14;margin-bottom:18px}
+h2{font-size:25px;margin:0 0 13px;color:var(--deep)}
+h3{margin:14px 0 7px;color:var(--deep)}
+p{line-height:1.65}.muted{color:var(--muted)}
+.hidden{display:none}
+.pill{display:inline-block;padding:6px 11px;border-radius:30px;background:#fff0f3;color:var(--red);font-size:11px;font-weight:bold;letter-spacing:1px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:13px;margin:18px 0}
+.card{border-radius:20px;padding:17px;min-height:135px}
+.card:nth-child(4n+1){background:#ffe1e9}.card:nth-child(4n+2){background:#ffe9e1}.card:nth-child(4n+3){background:#e7f3e5}.card:nth-child(4n){background:#fff1d9}
+.card .symbol{font-size:25px;color:var(--red)}
+.card h3{margin:8px 0 5px}.card p{font-size:14px;margin:0}
+.example{padding:14px 16px;background:#fff5f6;border-left:4px solid var(--pink);border-radius:12px;margin:14px 0}
+.code{background:#49333b;color:#fff0f3;border-radius:15px;padding:15px;overflow-x:auto;font:13px/1.65 Consolas,monospace;white-space:pre-wrap}
+.demo-area{background:#fff2f5;border-radius:20px;padding:22px;text-align:center;margin:15px 0}
+.demo-box{width:62px;height:62px;border-radius:18px;background:var(--red);margin:14px auto;animation:bob 2s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(0) rotate(-8deg);border-radius:18px}to{transform:translateY(-15px) rotate(8deg);border-radius:50%;background:#f29ab0}}
+.demo-dot{width:22px;height:22px;border-radius:50%;background:var(--green-dark);display:inline-block;animation:slide 2.4s ease-in-out infinite alternate}
+@keyframes slide{from{transform:translateX(-65px)}to{transform:translateX(65px)}}
+.task{background:#fffafb;border:1px solid var(--line);border-radius:18px;padding:17px;margin:13px 0}
+.option{display:block;width:100%;text-align:left;margin:8px 0;padding:12px 14px;border:1px solid #f0dce1;border-radius:12px;background:white;color:var(--text);cursor:pointer;font-size:15px}
+.option:hover{background:#fff1f4}.option.chosen{border:2px solid var(--pink);background:#fff0f3}
+.feedback{font-weight:bold;min-height:22px;margin-top:9px}.good{color:#53825e}.bad{color:#bd526b}
+.btn{background:var(--rose);margin-top:10px}.btn.green{background:var(--green)}.btn.red{background:#f6c0ca}
+.progress{height:9px;background:#f6e7ea;border-radius:20px;overflow:hidden;margin:12px 0}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#f4a8bb,#d96a7d,#b9d8b8);transition:.3s}
+table{width:100%;border-collapse:collapse;margin:12px 0;background:#fff;border-radius:12px;overflow:hidden}
+td,th{padding:11px;border-bottom:1px solid #f4e6e9;text-align:left}th{background:#ffe9ee}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:16px}
+a{color:#b94f67}
+@media(max-width:520px){nav button{flex:1 1 40%;font-size:13px}.panel{border-radius:20px}td,th{font-size:13px;padding:8px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="eyebrow">A LITTLE WEB DESIGN WORKSHOP</div>
+ <h1>CSS-анимация и связи веб-страниц</h1>
+ <p>Интерактивный тренажёр по информатике</p>
+</header>
+<div class="wrap">
+<nav>
+ <button class="active" onclick="show('home',this)">Главная</button>
+ <button onclick="show('theory',this)">Теория</button>
+ <button onclick="show('practice',this)">Практика</button>
+ <button onclick="show('test',this)">Тест</button>
+</nav>
+
+<section id="home" class="panel">
+ <span class="pill">УЧИСЬ · ПРОБУЙ · СОЗДАВАЙ</span>
+ <h2>Добро пожаловать в веб-мастерскую</h2>
+ <p>Научись оживлять элементы сайта с помощью CSS и связывать страницы между собой. Здесь есть теория, примеры кода, демонстрация анимации и задания для самопроверки.</p>
+ <div class="cards">
+  <div class="card"><div class="symbol">✦</div><h3>CSS-анимация</h3><p>Узнай, как задавать движение и плавные изменения элементам.</p></div>
+  <div class="card"><div class="symbol">⌁</div><h3>Связи страниц</h3><p>Разберись, как переходить с одной веб-страницы на другую.</p></div>
+  <div class="card"><div class="symbol">⌘</div><h3>Практика</h3><p>Попробуй применить знания на небольших заданиях.</p></div>
+  <div class="card"><div class="symbol">♡</div><h3>Проверка</h3><p>Пройди тест и посмотри свой результат.</p></div>
+ </div>
+ <button class="btn" onclick="show('theory',document.querySelectorAll('nav button')[1])">Перейти к теории →</button>
+</section>
+
+<section id="theory" class="panel hidden">
+ <h2>Теория: создаём движение и переходы</h2>
+ <h3>1. Что такое CSS-анимация?</h3>
+ <p><b>CSS-анимация</b> — это способ изменять внешний вид элемента веб-страницы во времени с помощью CSS, без необходимости постоянно менять его вручную. Элемент может двигаться, менять цвет, размер, прозрачность или форму.</p>
+ <div class="demo-area">
+  <b>Посмотри на пример анимации</b>
+  <div class="demo-box"></div>
+  <span class="demo-dot"></span>
+  <p class="muted">Квадрат плавно меняет форму и положение, точка перемещается по горизонтали.</p>
+ </div>
+ <h3>2. Основные свойства</h3>
+ <table><tr><th>Свойство</th><th>Для чего нужно</th></tr>
+ <tr><td><code>@keyframes</code></td><td>Описывает этапы анимации.</td></tr>
+ <tr><td><code>animation-name</code></td><td>Задаёт имя анимации.</td></tr>
+ <tr><td><code>animation-duration</code></td><td>Указывает длительность анимации.</td></tr>
+ <tr><td><code>animation-delay</code></td><td>Задаёт задержку перед началом.</td></tr>
+ <tr><td><code>animation-iteration-count</code></td><td>Определяет количество повторений.</td></tr>
+ <tr><td><code>animation-timing-function</code></td><td>Задаёт характер изменения скорости.</td></tr></table>
+ <h3>3. Пример CSS-анимации</h3>
+ <div class="code">@keyframes move {
+  from { transform: translateX(0); }
+  to   { transform: translateX(100px); }
+}
+
+.box {
+  animation: move 2s ease-in-out infinite alternate;
+}</div>
+ <p>В примере элемент с классом <code>box</code> перемещается по горизонтали. Анимация длится 2 секунды, повторяется и плавно меняет направление.</p>
+ <div class="example"><b>Запомни:</b> <code>from</code> обозначает начальное состояние, а <code>to</code> — конечное. Можно также использовать проценты: <code>0%</code>, <code>50%</code>, <code>100%</code>.</div>
+ <h3>4. Как связать веб-страницы?</h3>
+ <p>Для создания перехода между HTML-страницами используется тег <code>&lt;a&gt;</code> — гиперссылка. Атрибут <code>href</code> указывает адрес страницы, которую нужно открыть.</p>
+ <div class="code">&lt;a href="about.html"&gt;О нас&lt;/a&gt;</div>
+ <p>Если файл <code>about.html</code> находится в той же папке, браузер откроет его по этой ссылке.</p>
+ <div class="code">&lt;a href="pages/contact.html"&gt;Контакты&lt;/a&gt;</div>
+ <p>Так можно связать главную страницу с другими страницами сайта и создать удобную навигацию.</p>
+ <div class="example"><b>Важно:</b> проверь, что имя файла и путь в <code>href</code> указаны правильно. Часто страницы сайта соединяют меню, кнопками или обычными текстовыми ссылками.</div>
+</section>
+
+<section id="practice" class="panel hidden">
+ <h2>Практика</h2>
+ <p>Выбери правильный ответ для каждой ситуации.</p>
+ <div id="practiceTasks"></div>
+ <button class="btn green" onclick="checkPractice()">Проверить ответы</button>
+ <div id="practiceResult" class="feedback"></div>
+</section>
+
+<section id="test" class="panel hidden">
+ <h2>Итоговый тест</h2>
+ <p>Ответь на вопросы и узнай, насколько хорошо ты усвоила тему.</p>
+ <div class="progress"><span id="bar"></span></div>
+ <div id="quiz"></div>
+ <button class="btn red" id="next" onclick="nextQuestion()">Далее →</button>
+ <div id="final" class="hidden"></div>
+</section>
+<footer>Веб-мастерская · Создавай красиво и с умом</footer>
+</div>
+<script>
+function show(id,btn){document.querySelectorAll('section').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active')}
+const practice=[
+{q:"Какое CSS-правило задаёт этапы анимации?",a:["@media","@keyframes","@import"],c:1},
+{q:"Какое свойство определяет длительность анимации?",a:["animation-duration","animation-name","animation-delay"],c:0},
+{q:"Какой HTML-тег создаёт гиперссылку?",a:["<img>","<p>","<a>"],c:2},
+{q:"За что отвечает атрибут href?",a:["За адрес страницы или ресурса","За цвет текста","За скорость анимации"],c:0}
+];
+function renderPractice(){let root=document.getElementById('practiceTasks');root.innerHTML='';practice.forEach((t,i)=>{let d=document.createElement('div');d.className='task';d.innerHTML=`<b>${i+1}. ${t.q}</b>`+t.a.map((a,j)=>`<label class="option"><input type="radio" name="p${i}" value="${j}"> ${a.replaceAll('<','&lt;').replaceAll('>','&gt;')}</label>`).join('')+`<div id="pf${i}" class="feedback"></div>`;root.appendChild(d)})}
+function checkPractice(){let score=0;practice.forEach((t,i)=>{let v=document.querySelector(`input[name=p${i}]:checked`),f=document.getElementById('pf'+i);if(v&&+v.value===t.c){score++;f.textContent='Верно!';f.className='feedback good'}else{f.textContent='Правильный ответ: '+t.a[t.c].replaceAll('<','').replaceAll('>','');f.className='feedback bad'}});let r=document.getElementById('practiceResult');r.textContent=`Результат: ${score} из ${practice.length}`;r.className='feedback'}
+const questions=[
+{q:"Что позволяет создавать CSS-анимация?",a:["Только таблицы","Изменения внешнего вида элементов во времени","Новые HTML-файлы"],c:1},
+{q:"Для чего используется @keyframes?",a:["Для описания этапов анимации","Для создания ссылки","Для вставки изображения"],c:0},
+{q:"Какое свойство задаёт продолжительность анимации?",a:["href","animation-duration","font-size"],c:1},
+{q:"Что означает значение infinite в настройке анимации?",a:["Анимация не запускается","Анимация повторяется бесконечно","Анимация длится одну секунду"],c:1},
+{q:"Какой тег используется для создания гиперссылки в HTML?",a:["<a>","<h1>","<div>"],c:0},
+{q:"Какой атрибут указывает адрес перехода в ссылке?",a:["src","class","href"],c:2},
+{q:"Что нужно указать в href, чтобы перейти на страницу about.html в той же папке?",a:["about.html","#about","animation"],c:0}
+];
+let qi=0,answers=[];
+function drawQuestion(){let q=questions[qi];document.getElementById('bar').style.width=(qi/questions.length*100)+'%';document.getElementById('quiz').innerHTML=`<div class="pill">ВОПРОС ${qi+1} ИЗ ${questions.length}</div><div class="task"><h3>${q.q}</h3>${q.a.map((a,i)=>`<button class="option ${answers[qi]===i?'chosen':''}" onclick="choose(${i})">${String.fromCharCode(65+i)}. ${a.replaceAll('<','&lt;').replaceAll('>','&gt;')}</button>`).join('')}</div>`;document.getElementById('next').textContent=qi===questions.length-1?'Завершить тест':'Далее →'}
+function choose(i){answers[qi]=i;drawQuestion()}
+function nextQuestion(){if(answers[qi]===undefined){alert('Сначала выбери ответ.');return}if(qi<questions.length-1){qi++;drawQuestion()}else finish()}
+function finish(){let score=answers.filter((a,i)=>a===questions[i].c).length;document.getElementById('quiz').classList.add('hidden');document.getElementById('next').classList.add('hidden');document.getElementById('bar').style.width='100%';let f=document.getElementById('final');f.classList.remove('hidden');let msg=score>=6?'Отличная работа! Ты уверенно знаешь тему.':score>=4?'Хороший результат! Повтори материал и закрепи знания.':'Не расстраивайся. Загляни в теорию и попробуй ещё раз.';f.innerHTML=`<div class="task"><h2>Тест завершён!</h2><h3>Твой результат: ${score} из ${questions.length}</h3><p>${msg}</p><button class="btn" onclick="restart()">Пройти ещё раз</button></div>`}
+function restart(){qi=0;answers=[];document.getElementById('quiz').classList.remove('hidden');document.getElementById('next').classList.remove('hidden');document.getElementById('final').classList.add('hidden');drawQuestion()}
+renderPractice();drawQuestion();
+</script>
+</body>
+</html>
